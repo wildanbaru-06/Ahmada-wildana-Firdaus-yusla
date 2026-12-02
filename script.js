@@ -1,8 +1,224 @@
+let currentLang = 'id';
 let currentOwnerPhotoSrc = '322850.jpg';
+
+const TRANSLATIONS = {
+  id: {
+    pageTitle: 'Ahmad Wildana F.Y. | Portofolio Web Developer',
+    langTopBtn: '🌐 EN',
+    langMobileBtn: '🌐 Ganti ke English (EN)',
+    navHome: 'Home',
+    navAbout: 'Tentang',
+    navSkills: 'Keahlian',
+    navCerts: 'Sertifikat',
+    navProjects: 'Proyek',
+    navContact: 'Kontak',
+    btnCvTop: 'Unduh CV',
+    btnCvFull: 'Unduh CV Lengkap',
+    heroBadge: 'Rekayasa Perangkat Lunak (RPL) • Web Developer',
+    heroGreeting: 'Halo, Saya',
+    heroDesc: 'Pelajar jurusan <strong>Rekayasa Perangkat Lunak (khususrpl)</strong> yang berfokus pada pengembangan website modern, tata letak responsif, dan penulisan kode terstruktur menggunakan HTML, CSS, dan JavaScript.',
+    btnCvPdf: '⬇ Unduh CV (PDF)',
+    btnSeeProjects: 'Lihat Proyek',
+    btnSeeCerts: 'Lihat Sertifikat',
+    statCerts: 'Sertifikat Resmi',
+    statMajor: 'Bidang Keahlian',
+    statSpirit: 'Semangat Belajar',
+    photoRole: 'PEMILIK PORTOFOLIO',
+    btnLoadPhoto: '📂 Muat Foto Profil (322850.jpg)',
+    aboutEyebrow: '// Tentang Saya',
+    aboutTitle: 'Mengenal Lebih Dekat <span class="text-gradient">Ahmad Wildana F.Y.</span>',
+    aboutDesc: 'Saya adalah pelajar jurusan Rekayasa Perangkat Lunak (RPL) yang menekuni pengembangan web dan logika pemrograman. Saya terbiasa menyusun aplikasi sederhana, halaman web responsif, serta terus meningkatkan keterampilan melalui latihan proyek dan sertifikasi.',
+    skillsTitle: 'Keahlian & Teknologi',
+    skillHtmlDesc: 'Struktur Web Semantik',
+    skillCssDesc: 'Styling & Layout Responsif',
+    skillJsDesc: 'Logika & Interaksi Aplikasi',
+    skillGitDesc: 'Manajemen Kode & Publikasi',
+    certsEyebrow: '// Pencapaian & Lisensi',
+    certsTitle: 'Sertifikat Kompetensi',
+    certsSub: 'Klik kartu sertifikat untuk memperbesar tampilan.',
+    zoomCert: 'Perbesar Sertifikat',
+    zoomImage: 'Perbesar Gambar',
+    issuedTo: 'Atas nama',
+    certCssTitle: 'Introduction to CSS — AHMAD WILDANA F.Y. (CC-RY2CJ6LI)',
+    certHtmlTitle: 'Introduction to HTML — khususrpl (CC-UNTX2LEZ)',
+    certJsTitle: 'Introduction to JavaScript — AHMAD WILDANA F.Y. (CC-TEMY2D8N)',
+    projectsEyebrow: '// Karya Pilihan',
+    projectsTitle: 'Proyek',
+    projectsSub: 'Dokumentasi hasil latihan dan aplikasi yang telah dibuat.',
+    projKasirTag: 'Projek Mini Kasir',
+    projKasirTitle: 'Projek Mini Kasir',
+    projKasirDesc: 'Aplikasi mini kasir dengan fitur keranjang belanja, perhitungan subtotal dan total belanja (seperti item Beras 5 kg dan Mi instan), menu kelola produk dan stok, serta laporan penjualan dan stok menipis.',
+    projKasirLightbox: 'Projek Mini Kasir — Dokumentasi Aplikasi',
+    projPanganTag: 'Projek Ketahanan Pangan',
+    projPanganTitle: 'Projek Ketahanan Pangan',
+    projPanganDesc: 'Kegiatan budidaya tanaman sayuran (kangkung) dalam media pot sebagai langkah nyata kemandirian pangan lingkungan rumah dan sekolah.',
+    projPanganLightbox: 'Projek Ketahanan Pangan — Dokumentasi Kegiatan',
+    projWebTitle: 'Website Portofolio Pribadi',
+    projWebDesc: 'Website portofolio responsif untuk menampilkan profil, keahlian RPL, galeri sertifikat, dokumentasi proyek, serta fitur CV satu lembar siap cetak/PDF.',
+    contactEyebrow: '// Kontak & Media Sosial',
+    contactTitle: 'Hubungi Ahmad Wildana F.Y.',
+    emailLabel: 'Email',
+    emailBtn: 'Email',
+    copyEmail: 'Salin Email',
+    copiedEmail: '✓ Tersalin',
+    copyright: '© 2026 Ahmad Wildana F.Y. • khususrpl68@gmail.com',
+    closeBtn: 'Tutup ✕',
+    cvPreviewTitle: 'Pratinjau CV (1 Lembar)',
+    cvSavePdf: '⬇ Simpan / Cetak PDF',
+    cvDownloadHtml: '💾 Unduh (.html)',
+    cvContactTitle: 'Kontak & Profil',
+    cvNameLabel: 'Nama:',
+    cvMajorLabel: 'Jurusan:',
+    cvSkillsTitle: 'Keahlian',
+    cvChipResponsive: 'Responsive Web',
+    cvRole: 'Rekayasa Perangkat Lunak (RPL) • Junior Web Developer',
+    cvSummaryHeading: 'Ringkasan',
+    cvSummaryText: 'Pelajar jurusan Rekayasa Perangkat Lunak (RPL) yang berfokus pada pengembangan website modern, penyusunan struktur halaman semantik, serta antarmuka responsif menggunakan HTML, CSS, dan JavaScript.',
+    cvEduHeading: 'Pendidikan',
+    cvEduMajor: 'Rekayasa Perangkat Lunak (RPL)',
+    cvEduBadge: 'Kejuruan',
+    cvEduDesc: 'Fokus pembelajaran: Pemrograman Web, Pengembangan Antarmuka, dan Dasar Rekayasa Perangkat Lunak.',
+    cvCertHeading: 'Sertifikasi',
+    cvIssuedBy: 'Atas nama',
+    cvProjHeading: 'Proyek',
+    cvProj1Title: 'Projek Mini Kasir',
+    cvProj1Desc: 'Aplikasi mini kasir dengan fitur keranjang belanja, hitung total transaksi, kelola stok produk, dan laporan penjualan.',
+    cvProj2Title: 'Projek Ketahanan Pangan',
+    cvProj2Desc: 'Budidaya tanaman sayuran (kangkung) menggunakan media pot untuk mendukung kemandirian pangan lingkungan.',
+    cvDocRole: 'Software Engineering (RPL) • Junior Web Developer',
+    cvSaveButtonDoc: 'Simpan / Cetak PDF (1 Lembar)'
+  },
+  en: {
+    pageTitle: 'Ahmad Wildana F.Y. | Web Developer Portfolio',
+    langTopBtn: '🌐 ID',
+    langMobileBtn: '🌐 Switch to Indonesian (ID)',
+    navHome: 'Home',
+    navAbout: 'About',
+    navSkills: 'Skills',
+    navCerts: 'Certificates',
+    navProjects: 'Projects',
+    navContact: 'Contact',
+    btnCvTop: 'Download CV',
+    btnCvFull: 'Download Full CV',
+    heroBadge: 'Software Engineering (RPL) • Web Developer',
+    heroGreeting: "Hi, I'm",
+    heroDesc: '<strong>Software Engineering (khususrpl)</strong> student focused on building modern websites, responsive layouts, and clean structured code using HTML, CSS, and JavaScript.',
+    btnCvPdf: '⬇ Download CV (PDF)',
+    btnSeeProjects: 'View Projects',
+    btnSeeCerts: 'View Certificates',
+    statCerts: 'Official Certificates',
+    statMajor: 'Major Field',
+    statSpirit: 'Learning Spirit',
+    photoRole: 'PORTFOLIO OWNER',
+    btnLoadPhoto: '📂 Load Profile Photo (322850.jpg)',
+    aboutEyebrow: '// About Me',
+    aboutTitle: 'Get to Know <span class="text-gradient">Ahmad Wildana F.Y.</span>',
+    aboutDesc: 'I am a Software Engineering (RPL) student passionate about web development and programming logic. I build practical applications and responsive web pages while growing through hands-on projects and certifications.',
+    skillsTitle: 'Skills & Technologies',
+    skillHtmlDesc: 'Semantic Web Structure',
+    skillCssDesc: 'Styling & Responsive Layout',
+    skillJsDesc: 'Logic & App Interactivity',
+    skillGitDesc: 'Code Management & Hosting',
+    certsEyebrow: '// Achievements & Credentials',
+    certsTitle: 'Certificates',
+    certsSub: 'Click any certificate card to view it in full size.',
+    zoomCert: 'Zoom Certificate',
+    zoomImage: 'Zoom Image',
+    issuedTo: 'Issued to',
+    certCssTitle: 'Introduction to CSS — AHMAD WILDANA F.Y. (CC-RY2CJ6LI)',
+    certHtmlTitle: 'Introduction to HTML — khususrpl (CC-UNTX2LEZ)',
+    certJsTitle: 'Introduction to JavaScript — AHMAD WILDANA F.Y. (CC-TEMY2D8N)',
+    projectsEyebrow: '// Featured Work',
+    projectsTitle: 'Projects',
+    projectsSub: 'Documentation of practice work and applications built.',
+    projKasirTag: 'Mini Cashier Project',
+    projKasirTitle: 'Mini Cashier Project',
+    projKasirDesc: 'Mini cashier application featuring a shopping cart, subtotal and total calculation (such as Beras 5 kg and Mi instan), product and stock management, plus sales and low-stock reports.',
+    projKasirLightbox: 'Mini Cashier Project — Application Preview',
+    projPanganTag: 'Food Security Project',
+    projPanganTitle: 'Food Security Project',
+    projPanganDesc: 'Growing water spinach (kangkung) in pots as a practical step toward food self-reliance at home and school.',
+    projPanganLightbox: 'Food Security Project — Activity Preview',
+    projWebTitle: 'Personal Portfolio Website',
+    projWebDesc: 'Responsive portfolio website showcasing profile, RPL skills, certificate gallery, project highlights, and a printable one-page CV.',
+    contactEyebrow: '// Contact & Social Media',
+    contactTitle: 'Contact Ahmad Wildana F.Y.',
+    emailLabel: 'Email',
+    emailBtn: 'Email',
+    copyEmail: 'Copy Email',
+    copiedEmail: '✓ Copied',
+    copyright: '© 2026 Ahmad Wildana F.Y. • khususrpl68@gmail.com',
+    closeBtn: 'Close ✕',
+    cvPreviewTitle: 'CV Preview (1 Page)',
+    cvSavePdf: '⬇ Save / Print PDF',
+    cvDownloadHtml: '💾 Download (.html)',
+    cvContactTitle: 'Contact & Profile',
+    cvNameLabel: 'Name:',
+    cvMajorLabel: 'Major:',
+    cvSkillsTitle: 'Skills',
+    cvChipResponsive: 'Responsive Web',
+    cvRole: 'Software Engineering (RPL) • Junior Web Developer',
+    cvSummaryHeading: 'Summary',
+    cvSummaryText: 'Software Engineering (RPL) student focused on modern web development, semantic page structure, and responsive user interfaces using HTML, CSS, and JavaScript.',
+    cvEduHeading: 'Education',
+    cvEduMajor: 'Software Engineering (RPL)',
+    cvEduBadge: 'Vocational',
+    cvEduDesc: 'Focus areas: Web Programming, Interface Development, and Software Engineering Fundamentals.',
+    cvCertHeading: 'Certifications',
+    cvIssuedBy: 'Issued to',
+    cvProjHeading: 'Projects',
+    cvProj1Title: 'Mini Cashier Project',
+    cvProj1Desc: 'Mini cashier application with shopping cart, total calculation, product stock management, and sales reports.',
+    cvProj2Title: 'Food Security Project',
+    cvProj2Desc: 'Cultivating vegetables (kangkung) in pots to support local food sustainability.',
+    cvDocRole: 'Software Engineering (RPL) • Junior Web Developer',
+    cvSaveButtonDoc: 'Save / Print PDF (1 Page)'
+  }
+};
+
+function applyLanguage(lang) {
+  currentLang = lang === 'en' ? 'en' : 'id';
+  const dict = TRANSLATIONS[currentLang];
+  document.documentElement.lang = currentLang;
+  document.title = dict.pageTitle;
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) {
+      el.innerHTML = dict[key];
+    }
+  });
+
+  const btnTop = document.getElementById('btnToggleLangTop');
+  const btnMob = document.getElementById('btnToggleLangMobile');
+  if (btnTop) btnTop.textContent = dict.langTopBtn;
+  if (btnMob) btnMob.textContent = dict.langMobileBtn;
+}
+
+function toggleLanguage() {
+  applyLanguage(currentLang === 'id' ? 'en' : 'id');
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   closeLightbox();
   closeCvModal();
+  applyLanguage('id');
+
+  const btnToggleLangTop = document.getElementById('btnToggleLangTop');
+  if (btnToggleLangTop) {
+    btnToggleLangTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleLanguage();
+    });
+  }
+
+  const btnToggleLangMobile = document.getElementById('btnToggleLangMobile');
+  if (btnToggleLangMobile) {
+    btnToggleLangMobile.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleLanguage();
+    });
+  }
 
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
@@ -20,8 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Tombol buka modal CV
-  ['btnOpenCvTop', 'btnOpenCvMobile', 'btnOpenCvHero', 'btnOpenCvFooter'].forEach((id) => {
+  ['btnOpenCvTop', 'btnOpenCvMobile', 'btnOpenCvHero'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) {
       el.addEventListener('click', (e) => {
@@ -31,7 +246,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Tombol tutup & aksi di dalam modal CV
   const btnCloseCvModal = document.getElementById('btnCloseCvModal');
   if (btnCloseCvModal) {
     btnCloseCvModal.addEventListener('click', (e) => {
@@ -56,16 +270,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Tombol salin email
   const btnCopyEmail = document.getElementById('btnCopyEmail');
   if (btnCopyEmail) {
     btnCopyEmail.addEventListener('click', () => {
       const emailText = 'khususrpl68@gmail.com';
+      const dict = TRANSLATIONS[currentLang];
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(emailText).then(() => {
-          btnCopyEmail.textContent = '✓ Tersalin';
+          btnCopyEmail.textContent = dict.copiedEmail;
           setTimeout(() => {
-            btnCopyEmail.textContent = 'Salin Email';
+            btnCopyEmail.textContent = TRANSLATIONS[currentLang].copyEmail;
           }, 2000);
         }).catch(() => {
           fallbackCopyText(emailText, btnCopyEmail);
@@ -76,39 +290,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Lightbox Sertifikat & Proyek
   const certCssCard = document.getElementById('certCssCard');
   if (certCssCard) {
     certCssCard.addEventListener('click', () => {
-      openLightbox('certCssImg', 'Introduction to CSS — AHMAD WILDANA F.Y. (CC-RY2CJ6LI)');
+      openLightbox('certCssImg', TRANSLATIONS[currentLang].certCssTitle);
     });
   }
 
   const certHtmlCard = document.getElementById('certHtmlCard');
   if (certHtmlCard) {
     certHtmlCard.addEventListener('click', () => {
-      openLightbox('certHtmlImg', 'Introduction to HTML — khususrpl (CC-UNTX2LEZ)');
+      openLightbox('certHtmlImg', TRANSLATIONS[currentLang].certHtmlTitle);
     });
   }
 
   const certJsCard = document.getElementById('certJsCard');
   if (certJsCard) {
     certJsCard.addEventListener('click', () => {
-      openLightbox('certJsImg', 'Introduction to JavaScript — AHMAD WILDANA F.Y. (CC-TEMY2D8N)');
+      openLightbox('certJsImg', TRANSLATIONS[currentLang].certJsTitle);
     });
   }
 
   const projKasirCard = document.getElementById('projKasirCard');
   if (projKasirCard) {
     projKasirCard.addEventListener('click', () => {
-      openLightbox('projKasirImg', 'Projek Mini Kasir — Dokumentasi Aplikasi');
+      openLightbox('projKasirImg', TRANSLATIONS[currentLang].projKasirLightbox);
     });
   }
 
   const projPanganCard = document.getElementById('projPanganCard');
   if (projPanganCard) {
     projPanganCard.addEventListener('click', () => {
-      openLightbox('projPanganImg', 'Projek Ketahanan Pangan — Dokumentasi Kegiatan');
+      openLightbox('projPanganImg', TRANSLATIONS[currentLang].projPanganLightbox);
     });
   }
 
@@ -144,9 +357,9 @@ function fallbackCopyText(text, buttonEl) {
   tempInput.select();
   try {
     document.execCommand('copy');
-    buttonEl.textContent = '✓ Tersalin';
+    buttonEl.textContent = TRANSLATIONS[currentLang].copiedEmail;
     setTimeout(() => {
-      buttonEl.textContent = 'Salin Email';
+      buttonEl.textContent = TRANSLATIONS[currentLang].copyEmail;
     }, 2000);
   } catch (e) {
     buttonEl.textContent = text;
@@ -180,7 +393,7 @@ function openLightbox(imgId, title) {
 
   const imgSrc = sourceImg ? (sourceImg.currentSrc || sourceImg.src || sourceImg.getAttribute('src')) : '';
   lightboxImage.src = imgSrc;
-  if (lightboxTitle) lightboxTitle.textContent = title || 'Preview Gambar';
+  if (lightboxTitle) lightboxTitle.textContent = title || 'Preview';
 
   lightboxModal.classList.remove('hidden');
   lightboxModal.style.display = 'flex';
@@ -229,13 +442,14 @@ function resolveAbsolutePhotoUrl() {
 }
 
 function buildCvDocumentHtml(autoPrint) {
+  const d = TRANSLATIONS[currentLang];
   const photoSource = resolveAbsolutePhotoUrl();
   const printScript = autoPrint
     ? `<script>window.addEventListener('load', function() { setTimeout(function() { window.print(); }, 400); });<\/script>`
     : '';
 
   return `<!DOCTYPE html>
-<html lang="id">
+<html lang="${currentLang}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -360,59 +574,59 @@ function buildCvDocumentHtml(autoPrint) {
 <body>
   <div class="page">
     <aside class="left">
-      <img class="photo" src="${photoSource}" alt="Foto Ahmad Wildana F.Y." />
-      <h3>Kontak &amp; Profil</h3>
-      <p><strong>Nama:</strong> AHMAD WILDANA F.Y.</p>
-      <p><strong>Jurusan:</strong> RPL</p>
+      <img class="photo" src="${photoSource}" alt="Ahmad Wildana F.Y." />
+      <h3>${d.cvContactTitle}</h3>
+      <p><strong>${d.cvNameLabel}</strong> AHMAD WILDANA F.Y.</p>
+      <p><strong>${d.cvMajorLabel}</strong> RPL</p>
       <p><strong>Email:</strong> khususrpl68@gmail.com</p>
       <p><strong>TikTok:</strong> @energen.coklat1</p>
       <p><strong>IG:</strong> @susu.coklatt19_</p>
 
-      <h3>Keahlian</h3>
-      <p>HTML5 • CSS3 • JavaScript • Git • Responsive Web</p>
+      <h3>${d.cvSkillsTitle}</h3>
+      <p>HTML5 • CSS3 • JavaScript • Git • ${d.cvChipResponsive}</p>
     </aside>
 
     <main class="right">
       <h1>AHMAD WILDANA F.Y.</h1>
-      <div class="role">Rekayasa Perangkat Lunak (RPL) • Junior Web Developer</div>
+      <div class="role">${d.cvDocRole}</div>
 
-      <h2>Ringkasan</h2>
-      <p class="summary">Pelajar jurusan Rekayasa Perangkat Lunak (RPL) yang berfokus pada pengembangan website modern, penyusunan struktur halaman semantik, serta antarmuka responsif menggunakan HTML, CSS, dan JavaScript.</p>
+      <h2>${d.cvSummaryHeading}</h2>
+      <p class="summary">${d.cvSummaryText}</p>
 
-      <h2>Pendidikan</h2>
+      <h2>${d.cvEduHeading}</h2>
       <div class="box">
-        <strong>Rekayasa Perangkat Lunak (RPL)</strong>
-        <div class="meta">Fokus pembelajaran: Pemrograman Web &amp; Dasar Rekayasa Perangkat Lunak</div>
+        <strong>${d.cvEduMajor}</strong>
+        <div class="meta">${d.cvEduDesc}</div>
       </div>
 
-      <h2>Sertifikasi</h2>
+      <h2>${d.cvCertHeading}</h2>
       <div class="box">
         <strong>Introduction to CSS — Sololearn</strong>
-        <div class="meta">Atas nama: AHMAD WILDANA F.Y. • ID: CC-RY2CJ6LI • Tanggal: 01 Dec 2026</div>
+        <div class="meta">${d.cvIssuedBy}: AHMAD WILDANA F.Y. • ID: CC-RY2CJ6LI • 01 Dec 2026</div>
       </div>
       <div class="box">
         <strong>Introduction to HTML — Sololearn</strong>
-        <div class="meta">Atas nama: khususrpl • ID: CC-UNTX2LEZ • Tanggal: 01 Dec 2026</div>
+        <div class="meta">${d.cvIssuedBy}: khususrpl • ID: CC-UNTX2LEZ • 01 Dec 2026</div>
       </div>
       <div class="box">
         <strong>Introduction to JavaScript — Sololearn</strong>
-        <div class="meta">Atas nama: AHMAD WILDANA F.Y. • ID: CC-TEMY2D8N • Tanggal: 01 Dec 2026</div>
+        <div class="meta">${d.cvIssuedBy}: AHMAD WILDANA F.Y. • ID: CC-TEMY2D8N • 01 Dec 2026</div>
       </div>
 
-      <h2>Proyek</h2>
+      <h2>${d.cvProjHeading}</h2>
       <div class="box">
-        <strong>Projek Mini Kasir</strong>
-        <div class="meta">Aplikasi mini kasir dengan fitur keranjang belanja, hitung total transaksi, kelola stok produk, dan laporan penjualan.</div>
+        <strong>${d.cvProj1Title}</strong>
+        <div class="meta">${d.cvProj1Desc}</div>
       </div>
       <div class="box">
-        <strong>Projek Ketahanan Pangan</strong>
-        <div class="meta">Budidaya tanaman sayuran (kangkung) menggunakan media pot untuk mendukung kemandirian pangan lingkungan.</div>
+        <strong>${d.cvProj2Title}</strong>
+        <div class="meta">${d.cvProj2Desc}</div>
       </div>
     </main>
   </div>
 
   <div class="actions-bar">
-    <button type="button" class="btn-save" onclick="window.print()">Simpan / Cetak PDF (1 Lembar)</button>
+    <button type="button" class="btn-save" onclick="window.print()">${d.cvSaveButtonDoc}</button>
   </div>
   ${printScript}
 </body>
@@ -446,7 +660,7 @@ function downloadCvFile() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'CV_Ahmad_Wildana_FY.html';
+    link.download = `CV_Ahmad_Wildana_FY_${currentLang.toUpperCase()}.html`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
