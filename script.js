@@ -85,7 +85,7 @@ const TRANSLATIONS = {
     cvProj1Desc: 'Aplikasi mini kasir dengan fitur keranjang belanja, hitung total transaksi, kelola stok produk, dan laporan penjualan.',
     cvProj2Title: 'Projek Ketahanan Pangan',
     cvProj2Desc: 'Budidaya tanaman sayuran (kangkung) menggunakan media pot untuk mendukung kemandirian pangan lingkungan.',
-    cvDocRole: 'Software Engineering (RPL) • Junior Web Developer',
+    cvDocRole: 'Rekayasa Perangkat Lunak (RPL) • Junior Web Developer',
     cvSaveButtonDoc: 'Simpan / Cetak PDF (1 Lembar)'
   },
   en: {
@@ -199,36 +199,29 @@ function toggleLanguage() {
   applyLanguage(currentLang === 'id' ? 'en' : 'id');
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  closeLightbox();
-  closeCvModal();
-  applyLanguage('id');
+window.applyLanguage = applyLanguage;
+window.toggleLanguage = toggleLanguage;
 
-  const btnToggleLangTop = document.getElementById('btnToggleLangTop');
-  if (btnToggleLangTop) {
-    btnToggleLangTop.addEventListener('click', (e) => {
-      e.preventDefault();
-      toggleLanguage();
-    });
-  }
-
-  const btnToggleLangMobile = document.getElementById('btnToggleLangMobile');
-  if (btnToggleLangMobile) {
-    btnToggleLangMobile.addEventListener('click', (e) => {
-      e.preventDefault();
-      toggleLanguage();
-    });
-  }
+function bindAllAppEvents() {
+  ['btnToggleLangTop', 'btnToggleLangMobile'].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn && !btn.dataset.appLangBound) {
+      btn.dataset.appLangBound = '1';
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        toggleLanguage();
+      });
+    }
+  });
 
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
-
-  if (mobileMenuBtn && mobileMenu) {
+  if (mobileMenuBtn && mobileMenu && !mobileMenuBtn.dataset.appMenuBound) {
+    mobileMenuBtn.dataset.appMenuBound = '1';
     mobileMenuBtn.addEventListener('click', (e) => {
       e.preventDefault();
       mobileMenu.classList.toggle('hidden');
     });
-
     mobileMenu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
@@ -238,7 +231,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   ['btnOpenCvTop', 'btnOpenCvMobile', 'btnOpenCvHero'].forEach((id) => {
     const el = document.getElementById(id);
-    if (el) {
+    if (el && !el.dataset.appCvOpenBound) {
+      el.dataset.appCvOpenBound = '1';
       el.addEventListener('click', (e) => {
         e.preventDefault();
         openCvModal();
@@ -247,7 +241,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const btnCloseCvModal = document.getElementById('btnCloseCvModal');
-  if (btnCloseCvModal) {
+  if (btnCloseCvModal && !btnCloseCvModal.dataset.appCvCloseBound) {
+    btnCloseCvModal.dataset.appCvCloseBound = '1';
     btnCloseCvModal.addEventListener('click', (e) => {
       e.preventDefault();
       closeCvModal();
@@ -255,7 +250,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const btnDownloadCvHtml = document.getElementById('btnDownloadCvHtml');
-  if (btnDownloadCvHtml) {
+  if (btnDownloadCvHtml && !btnDownloadCvHtml.dataset.appCvDlBound) {
+    btnDownloadCvHtml.dataset.appCvDlBound = '1';
     btnDownloadCvHtml.addEventListener('click', (e) => {
       e.preventDefault();
       downloadCvFile();
@@ -263,7 +259,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const btnPrintCvPdf = document.getElementById('btnPrintCvPdf');
-  if (btnPrintCvPdf) {
+  if (btnPrintCvPdf && !btnPrintCvPdf.dataset.appCvPrintBound) {
+    btnPrintCvPdf.dataset.appCvPrintBound = '1';
     btnPrintCvPdf.addEventListener('click', (e) => {
       e.preventDefault();
       printCvToPdf();
@@ -271,7 +268,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const btnCopyEmail = document.getElementById('btnCopyEmail');
-  if (btnCopyEmail) {
+  if (btnCopyEmail && !btnCopyEmail.dataset.appCopyBound) {
+    btnCopyEmail.dataset.appCopyBound = '1';
     btnCopyEmail.addEventListener('click', () => {
       const emailText = 'khususrpl68@gmail.com';
       const dict = TRANSLATIONS[currentLang];
@@ -290,43 +288,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const certCssCard = document.getElementById('certCssCard');
-  if (certCssCard) {
-    certCssCard.addEventListener('click', () => {
-      openLightbox('certCssImg', TRANSLATIONS[currentLang].certCssTitle);
-    });
-  }
+  const lightboxItems = [
+    { cardId: 'certCssCard', imgId: 'certCssImg', key: 'certCssTitle' },
+    { cardId: 'certHtmlCard', imgId: 'certHtmlImg', key: 'certHtmlTitle' },
+    { cardId: 'certJsCard', imgId: 'certJsImg', key: 'certJsTitle' },
+    { cardId: 'projKasirCard', imgId: 'projKasirImg', key: 'projKasirLightbox' },
+    { cardId: 'projPanganCard', imgId: 'projPanganImg', key: 'projPanganLightbox' }
+  ];
 
-  const certHtmlCard = document.getElementById('certHtmlCard');
-  if (certHtmlCard) {
-    certHtmlCard.addEventListener('click', () => {
-      openLightbox('certHtmlImg', TRANSLATIONS[currentLang].certHtmlTitle);
-    });
-  }
-
-  const certJsCard = document.getElementById('certJsCard');
-  if (certJsCard) {
-    certJsCard.addEventListener('click', () => {
-      openLightbox('certJsImg', TRANSLATIONS[currentLang].certJsTitle);
-    });
-  }
-
-  const projKasirCard = document.getElementById('projKasirCard');
-  if (projKasirCard) {
-    projKasirCard.addEventListener('click', () => {
-      openLightbox('projKasirImg', TRANSLATIONS[currentLang].projKasirLightbox);
-    });
-  }
-
-  const projPanganCard = document.getElementById('projPanganCard');
-  if (projPanganCard) {
-    projPanganCard.addEventListener('click', () => {
-      openLightbox('projPanganImg', TRANSLATIONS[currentLang].projPanganLightbox);
-    });
-  }
+  lightboxItems.forEach((item) => {
+    const cardEl = document.getElementById(item.cardId);
+    if (cardEl && !cardEl.dataset.appLbBound) {
+      cardEl.dataset.appLbBound = '1';
+      cardEl.addEventListener('click', () => {
+        openLightbox(item.imgId, TRANSLATIONS[currentLang][item.key]);
+      });
+    }
+  });
 
   const btnCloseLightbox = document.getElementById('btnCloseLightbox');
-  if (btnCloseLightbox) {
+  if (btnCloseLightbox && !btnCloseLightbox.dataset.appLbCloseBound) {
+    btnCloseLightbox.dataset.appLbCloseBound = '1';
     btnCloseLightbox.addEventListener('click', (e) => {
       e.preventDefault();
       closeLightbox();
@@ -334,20 +316,32 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const lightboxModal = document.getElementById('lightboxModal');
-  if (lightboxModal) {
+  if (lightboxModal && !lightboxModal.dataset.appLbBackdropBound) {
+    lightboxModal.dataset.appLbBackdropBound = '1';
     lightboxModal.addEventListener('click', (e) => {
       if (e.target === lightboxModal) {
         closeLightbox();
       }
     });
   }
+}
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      closeLightbox();
-      closeCvModal();
-    }
-  });
+document.addEventListener('DOMContentLoaded', () => {
+  closeLightbox();
+  closeCvModal();
+  applyLanguage('id');
+  bindAllAppEvents();
+});
+
+window.addEventListener('load', () => {
+  bindAllAppEvents();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeLightbox();
+    closeCvModal();
+  }
 });
 
 function fallbackCopyText(text, buttonEl) {
