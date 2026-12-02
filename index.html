@@ -118,7 +118,7 @@
               <div class="nametag-overlay">
                 <div>
                   <p class="nametag-role" data-i18n="photoRole">PEMILIK PORTOFOLIO</p>
-                  <p class="nametag-name"></p>
+                  <p class="nametag-name">AHM. WILDANA F.Y.</p>
                 </div>
                 <span class="online-dot"></span>
               </div>
@@ -527,5 +527,226 @@
   </div>
 
   <script src="script.js"></script>
+  <script>
+    (function () {
+      var fallbackLang = 'id';
+      var fallbackDict = {
+        id: {
+          langTop: '🌐 EN',
+          langMob: '🌐 Ganti ke English (EN)',
+          navHome: 'Home',
+          navAbout: 'Tentang',
+          navSkills: 'Keahlian',
+          navCerts: 'Sertifikat',
+          navProjects: 'Proyek',
+          navContact: 'Kontak',
+          btnCvTop: 'Unduh CV',
+          btnCvFull: 'Unduh CV Lengkap',
+          btnCvPdf: '⬇ Unduh CV (PDF)',
+          btnSeeProjects: 'Lihat Proyek',
+          btnSeeCerts: 'Lihat Sertifikat',
+          copyEmail: 'Salin Email',
+          copiedEmail: '✓ Tersalin',
+          closeBtn: 'Tutup ✕'
+        },
+        en: {
+          langTop: '🌐 ID',
+          langMob: '🌐 Switch to Indonesian (ID)',
+          navHome: 'Home',
+          navAbout: 'About',
+          navSkills: 'Skills',
+          navCerts: 'Certificates',
+          navProjects: 'Projects',
+          navContact: 'Contact',
+          btnCvTop: 'Download CV',
+          btnCvFull: 'Download Full CV',
+          btnCvPdf: '⬇ Download CV (PDF)',
+          btnSeeProjects: 'View Projects',
+          btnSeeCerts: 'View Certificates',
+          copyEmail: 'Copy Email',
+          copiedEmail: '✓ Copied',
+          closeBtn: 'Close ✕'
+        }
+      };
+
+      function applyFallbackLang(targetLang) {
+        fallbackLang = targetLang === 'en' ? 'en' : 'id';
+        var d = fallbackDict[fallbackLang];
+        document.documentElement.lang = fallbackLang;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (d[key]) el.textContent = d[key];
+        });
+        var tTop = document.getElementById('btnToggleLangTop');
+        var tMob = document.getElementById('btnToggleLangMobile');
+        if (tTop) tTop.textContent = d.langTop;
+        if (tMob) tMob.textContent = d.langMob;
+      }
+
+      function showModal(id) {
+        var m = document.getElementById(id);
+        if (m) {
+          m.classList.remove('hidden');
+          m.style.display = 'flex';
+        }
+      }
+
+      function hideModal(id) {
+        var m = document.getElementById(id);
+        if (m) {
+          m.classList.add('hidden');
+          m.style.display = 'none';
+        }
+      }
+
+      function initSafeControls() {
+        var menuBtn = document.getElementById('mobileMenuBtn');
+        var menuBox = document.getElementById('mobileMenu');
+        if (menuBtn && menuBox && !menuBtn.dataset.safeBound) {
+          menuBtn.dataset.safeBound = '1';
+          menuBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            menuBox.classList.toggle('hidden');
+          });
+          menuBox.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function () {
+              menuBox.classList.add('hidden');
+            });
+          });
+        }
+
+        ['btnToggleLangTop', 'btnToggleLangMobile'].forEach(function (id) {
+          var btn = document.getElementById(id);
+          if (btn && !btn.dataset.safeBound) {
+            btn.dataset.safeBound = '1';
+            btn.addEventListener('click', function (e) {
+              e.preventDefault();
+              if (typeof window.toggleLanguage === 'function') {
+                window.toggleLanguage();
+              } else {
+                applyFallbackLang(fallbackLang === 'id' ? 'en' : 'id');
+              }
+            });
+          }
+        });
+
+        ['btnOpenCvTop', 'btnOpenCvMobile', 'btnOpenCvHero'].forEach(function (id) {
+          var btn = document.getElementById(id);
+          if (btn && !btn.dataset.safeBound) {
+            btn.dataset.safeBound = '1';
+            btn.addEventListener('click', function (e) {
+              e.preventDefault();
+              if (typeof window.openCvModal === 'function') {
+                window.openCvModal();
+              } else {
+                showModal('cvModal');
+              }
+            });
+          }
+        });
+
+        var closeCv = document.getElementById('btnCloseCvModal');
+        if (closeCv && !closeCv.dataset.safeBound) {
+          closeCv.dataset.safeBound = '1';
+          closeCv.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (typeof window.closeCvModal === 'function') {
+              window.closeCvModal();
+            } else {
+              hideModal('cvModal');
+            }
+          });
+        }
+
+        var printCv = document.getElementById('btnPrintCvPdf');
+        if (printCv && !printCv.dataset.safeBound) {
+          printCv.dataset.safeBound = '1';
+          printCv.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (typeof window.printCvToPdf === 'function') {
+              window.printCvToPdf();
+            } else {
+              window.print();
+            }
+          });
+        }
+
+        var dlCv = document.getElementById('btnDownloadCvHtml');
+        if (dlCv && !dlCv.dataset.safeBound) {
+          dlCv.dataset.safeBound = '1';
+          dlCv.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (typeof window.downloadCvFile === 'function') {
+              window.downloadCvFile();
+            }
+          });
+        }
+
+        var closeLb = document.getElementById('btnCloseLightbox');
+        if (closeLb && !closeLb.dataset.safeBound) {
+          closeLb.dataset.safeBound = '1';
+          closeLb.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (typeof window.closeLightbox === 'function') {
+              window.closeLightbox();
+            } else {
+              hideModal('lightboxModal');
+            }
+          });
+        }
+
+        var cards = [
+          { card: 'certCssCard', img: 'certCssImg', title: 'Introduction to CSS (CC-RY2CJ6LI)' },
+          { card: 'certHtmlCard', img: 'certHtmlImg', title: 'Introduction to HTML (CC-UNTX2LEZ)' },
+          { card: 'certJsCard', img: 'certJsImg', title: 'Introduction to JavaScript (CC-TEMY2D8N)' },
+          { card: 'projKasirCard', img: 'projKasirImg', title: 'Projek Mini Kasir' },
+          { card: 'projPanganCard', img: 'projPanganImg', title: 'Projek Ketahanan Pangan' }
+        ];
+
+        cards.forEach(function (item) {
+          var cardEl = document.getElementById(item.card);
+          if (cardEl && !cardEl.dataset.safeBound) {
+            cardEl.dataset.safeBound = '1';
+            cardEl.addEventListener('click', function () {
+              if (typeof window.openLightbox === 'function') {
+                window.openLightbox(item.img, item.title);
+              } else {
+                var srcImg = document.getElementById(item.img);
+                var lbImg = document.getElementById('lightboxImage');
+                var lbTitle = document.getElementById('lightboxTitle');
+                if (lbImg && srcImg) lbImg.src = srcImg.currentSrc || srcImg.src;
+                if (lbTitle) lbTitle.textContent = item.title;
+                showModal('lightboxModal');
+              }
+            });
+          }
+        });
+
+        var copyBtn = document.getElementById('btnCopyEmail');
+        if (copyBtn && !copyBtn.dataset.safeBound) {
+          copyBtn.dataset.safeBound = '1';
+          copyBtn.addEventListener('click', function () {
+            var email = 'khususrpl68@gmail.com';
+            var d = fallbackDict[fallbackLang];
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(function () {
+                copyBtn.textContent = d.copiedEmail;
+                setTimeout(function () {
+                  copyBtn.textContent = fallbackDict[fallbackLang].copyEmail;
+                }, 2000);
+              });
+            }
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSafeControls);
+      } else {
+        initSafeControls();
+      }
+      window.addEventListener('load', initSafeControls);
+    })();
+  </script>
 </body>
 </html>
