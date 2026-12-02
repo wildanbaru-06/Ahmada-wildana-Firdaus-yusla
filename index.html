@@ -29,30 +29,59 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" id="btnToggleLangTop" class="lang-btn" aria-label="Switch Language">
+        <button
+          type="button"
+          id="btnToggleLangTop"
+          class="lang-btn"
+          aria-label="Switch Language"
+          onclick="if (typeof window.toggleLanguage === 'function') { window.toggleLanguage(); } else if (typeof window.__quickToggleLang === 'function') { window.__quickToggleLang(); }"
+        >
           🌐 EN
         </button>
-        <button type="button" id="btnOpenCvTop" class="btn-gradient btn-sm" data-i18n="btnCvTop">
+        <button
+          type="button"
+          id="btnOpenCvTop"
+          class="btn-gradient btn-sm"
+          data-i18n="btnCvTop"
+          onclick="if (typeof window.openCvModal === 'function') { window.openCvModal(); } else { var m = document.getElementById('cvModal'); if (m) { m.classList.remove('hidden'); m.style.display = 'flex'; } }"
+        >
           Unduh CV
         </button>
-        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          class="mobile-menu-btn"
+          aria-label="Toggle Menu"
+          onclick="var mm = document.getElementById('mobileMenu'); if (mm) { if (mm.classList.contains('hidden')) { mm.classList.remove('hidden'); mm.style.display = 'flex'; } else { mm.classList.add('hidden'); mm.style.display = 'none'; } }"
+        >
           ☰
         </button>
       </div>
     </div>
 
-    <div id="mobileMenu" class="mobile-menu hidden">
-      <a href="#home" data-i18n="navHome">Home</a>
-      <a href="#tentang" data-i18n="navAbout">Tentang</a>
-      <a href="#keahlian" data-i18n="navSkills">Keahlian</a>
-      <a href="#sertifikat" data-i18n="navCerts">Sertifikat</a>
-      <a href="#proyek" data-i18n="navProjects">Proyek</a>
-      <a href="#kontak" data-i18n="navContact">Kontak</a>
+    <div id="mobileMenu" class="mobile-menu hidden" style="display: none;">
+      <a href="#home" data-i18n="navHome" onclick="var mm = document.getElementById('mobileMenu'); if (mm) { mm.classList.add('hidden'); mm.style.display = 'none'; }">Home</a>
+      <a href="#tentang" data-i18n="navAbout" onclick="var mm = document.getElementById('mobileMenu'); if (mm) { mm.classList.add('hidden'); mm.style.display = 'none'; }">Tentang</a>
+      <a href="#keahlian" data-i18n="navSkills" onclick="var mm = document.getElementById('mobileMenu'); if (mm) { mm.classList.add('hidden'); mm.style.display = 'none'; }">Keahlian</a>
+      <a href="#sertifikat" data-i18n="navCerts" onclick="var mm = document.getElementById('mobileMenu'); if (mm) { mm.classList.add('hidden'); mm.style.display = 'none'; }">Sertifikat</a>
+      <a href="#proyek" data-i18n="navProjects" onclick="var mm = document.getElementById('mobileMenu'); if (mm) { mm.classList.add('hidden'); mm.style.display = 'none'; }">Proyek</a>
+      <a href="#kontak" data-i18n="navContact" onclick="var mm = document.getElementById('mobileMenu'); if (mm) { mm.classList.add('hidden'); mm.style.display = 'none'; }">Kontak</a>
       <div class="mobile-menu-row">
-        <button type="button" id="btnToggleLangMobile" class="lang-btn btn-full">
+        <button
+          type="button"
+          id="btnToggleLangMobile"
+          class="lang-btn btn-full"
+          onclick="if (typeof window.toggleLanguage === 'function') { window.toggleLanguage(); } else if (typeof window.__quickToggleLang === 'function') { window.__quickToggleLang(); }"
+        >
           🌐 Ganti ke English (EN)
         </button>
-        <button type="button" id="btnOpenCvMobile" class="btn-gradient btn-full" data-i18n="btnCvFull">
+        <button
+          type="button"
+          id="btnOpenCvMobile"
+          class="btn-gradient btn-full"
+          data-i18n="btnCvFull"
+          onclick="if (typeof window.openCvModal === 'function') { window.openCvModal(); } else { var m = document.getElementById('cvModal'); if (m) { m.classList.remove('hidden'); m.style.display = 'flex'; } }"
+        >
           Unduh CV Lengkap
         </button>
       </div>
@@ -78,7 +107,13 @@
         </p>
 
         <div class="hero-cta">
-          <button type="button" id="btnOpenCvHero" class="btn-gradient btn-lg" data-i18n="btnCvPdf">
+          <button
+            type="button"
+            id="btnOpenCvHero"
+            class="btn-gradient btn-lg"
+            data-i18n="btnCvPdf"
+            onclick="if (typeof window.openCvModal === 'function') { window.openCvModal(); } else { var m = document.getElementById('cvModal'); if (m) { m.classList.remove('hidden'); m.style.display = 'flex'; } }"
+          >
             ⬇ Unduh CV (PDF)
           </button>
           <a href="#proyek" class="btn-outline btn-lg" data-i18n="btnSeeProjects">
@@ -399,29 +434,54 @@
   </footer>
 
   <!-- MODAL LIGHTBOX -->
-  <div id="lightboxModal" class="modal-backdrop hidden">
+  <div id="lightboxModal" class="modal-backdrop hidden" style="display: none;">
     <div id="lightboxBox" class="lightbox-box">
       <div class="lightbox-header">
         <p id="lightboxTitle" class="mono emerald"></p>
-        <button type="button" id="btnCloseLightbox" class="modal-close-btn" data-i18n="closeBtn">Tutup ✕</button>
+        <button
+          type="button"
+          id="btnCloseLightbox"
+          class="modal-close-btn"
+          data-i18n="closeBtn"
+          onclick="if (typeof window.closeLightbox === 'function') { window.closeLightbox(); } else { var lb = document.getElementById('lightboxModal'); if (lb) { lb.classList.add('hidden'); lb.style.display = 'none'; } }"
+        >
+          Tutup ✕
+        </button>
       </div>
       <img id="lightboxImage" src="" alt="Preview" class="lightbox-img" />
     </div>
   </div>
 
   <!-- MODAL CV (1 LEMBAR: FOTO KIRI, TEKS KANAN) -->
-  <div id="cvModal" class="modal-backdrop hidden">
+  <div id="cvModal" class="modal-backdrop hidden" style="display: none;">
     <div id="cvSheet" class="cv-sheet cv-one-sheet">
       <div class="modal-toolbar">
         <span class="mono emerald" data-i18n="cvPreviewTitle">Pratinjau CV (1 Lembar)</span>
         <div class="toolbar-actions">
-          <button type="button" id="btnPrintCvPdf" class="btn-gradient btn-sm" data-i18n="cvSavePdf">
+          <button
+            type="button"
+            id="btnPrintCvPdf"
+            class="btn-gradient btn-sm"
+            data-i18n="cvSavePdf"
+            onclick="if (typeof window.printCvToPdf === 'function') { window.printCvToPdf(); } else { window.print(); }"
+          >
             ⬇ Simpan / Cetak PDF
           </button>
-          <button type="button" id="btnDownloadCvHtml" class="btn-toolbar-secondary" data-i18n="cvDownloadHtml">
+          <button
+            type="button"
+            id="btnDownloadCvHtml"
+            class="btn-toolbar-secondary"
+            data-i18n="cvDownloadHtml"
+            onclick="if (typeof window.downloadCvFile === 'function') { window.downloadCvFile(); }"
+          >
             💾 Unduh (.html)
           </button>
-          <button type="button" id="btnCloseCvModal" class="btn-toolbar-close">
+          <button
+            type="button"
+            id="btnCloseCvModal"
+            class="btn-toolbar-close"
+            onclick="if (typeof window.closeCvModal === 'function') { window.closeCvModal(); } else { var m = document.getElementById('cvModal'); if (m) { m.classList.add('hidden'); m.style.display = 'none'; } }"
+          >
             ✕
           </button>
         </div>
@@ -526,14 +586,13 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
   <script>
     (function () {
-      var fallbackLang = 'id';
-      var fallbackDict = {
+      var langState = 'id';
+      var map = {
         id: {
-          langTop: '🌐 EN',
-          langMob: '🌐 Ganti ke English (EN)',
+          top: '🌐 EN',
+          mob: '🌐 Ganti ke English (EN)',
           navHome: 'Home',
           navAbout: 'Tentang',
           navSkills: 'Keahlian',
@@ -542,16 +601,75 @@
           navContact: 'Kontak',
           btnCvTop: 'Unduh CV',
           btnCvFull: 'Unduh CV Lengkap',
+          heroBadge: 'Rekayasa Perangkat Lunak (RPL) • Web Developer',
+          heroGreeting: 'Halo, Saya',
+          heroDesc: 'Pelajar jurusan <strong>Rekayasa Perangkat Lunak (khususrpl)</strong> yang berfokus pada pengembangan website modern, tata letak responsif, dan penulisan kode terstruktur menggunakan HTML, CSS, dan JavaScript.',
           btnCvPdf: '⬇ Unduh CV (PDF)',
           btnSeeProjects: 'Lihat Proyek',
           btnSeeCerts: 'Lihat Sertifikat',
+          statCerts: 'Sertifikat Resmi',
+          statMajor: 'Bidang Keahlian',
+          statSpirit: 'Semangat Belajar',
+          photoRole: 'PEMILIK PORTOFOLIO',
+          btnLoadPhoto: '📂 Muat Foto Profil (322850.jpg)',
+          aboutEyebrow: '// Tentang Saya',
+          aboutTitle: 'Mengenal Lebih Dekat <span class="text-gradient">Ahmad Wildana F.Y.</span>',
+          aboutDesc: 'Saya adalah pelajar jurusan Rekayasa Perangkat Lunak (RPL) yang menekuni pengembangan web dan logika pemrograman. Saya terbiasa menyusun aplikasi sederhana, halaman web responsif, serta terus meningkatkan keterampilan melalui latihan proyek dan sertifikasi.',
+          skillsTitle: 'Keahlian & Teknologi',
+          skillHtmlDesc: 'Struktur Web Semantik',
+          skillCssDesc: 'Styling & Layout Responsif',
+          skillJsDesc: 'Logika & Interaksi Aplikasi',
+          skillGitDesc: 'Manajemen Kode & Publikasi',
+          certsEyebrow: '// Pencapaian & Lisensi',
+          certsTitle: 'Sertifikat Kompetensi',
+          certsSub: 'Klik kartu sertifikat untuk memperbesar tampilan.',
+          zoomCert: 'Perbesar Sertifikat',
+          zoomImage: 'Perbesar Gambar',
+          issuedTo: 'Atas nama',
+          projectsEyebrow: '// Karya Pilihan',
+          projectsTitle: 'Proyek',
+          projectsSub: 'Dokumentasi hasil latihan dan aplikasi yang telah dibuat.',
+          projKasirTag: 'Projek Mini Kasir',
+          projKasirTitle: 'Projek Mini Kasir',
+          projKasirDesc: 'Aplikasi mini kasir dengan fitur keranjang belanja, perhitungan subtotal dan total belanja (seperti item Beras 5 kg dan Mi instan), menu kelola produk dan stok, serta laporan penjualan dan stok menipis.',
+          projPanganTag: 'Projek Ketahanan Pangan',
+          projPanganTitle: 'Projek Ketahanan Pangan',
+          projPanganDesc: 'Kegiatan budidaya tanaman sayuran (kangkung) dalam media pot sebagai langkah nyata kemandirian pangan lingkungan rumah dan sekolah.',
+          projWebTitle: 'Website Portofolio Pribadi',
+          projWebDesc: 'Website portofolio responsif untuk menampilkan profil, keahlian RPL, galeri sertifikat, dokumentasi proyek, serta fitur CV satu lembar siap cetak/PDF.',
+          contactEyebrow: '// Kontak & Media Sosial',
+          contactTitle: 'Hubungi Ahmad Wildana F.Y.',
+          emailLabel: 'Email',
+          emailBtn: 'Email',
           copyEmail: 'Salin Email',
-          copiedEmail: '✓ Tersalin',
-          closeBtn: 'Tutup ✕'
+          copyright: '© 2026 Ahmad Wildana F.Y. • khususrpl68@gmail.com',
+          closeBtn: 'Tutup ✕',
+          cvPreviewTitle: 'Pratinjau CV (1 Lembar)',
+          cvSavePdf: '⬇ Simpan / Cetak PDF',
+          cvDownloadHtml: '💾 Unduh (.html)',
+          cvContactTitle: 'Kontak & Profil',
+          cvNameLabel: 'Nama:',
+          cvMajorLabel: 'Jurusan:',
+          cvSkillsTitle: 'Keahlian',
+          cvChipResponsive: 'Responsive Web',
+          cvRole: 'Rekayasa Perangkat Lunak (RPL) • Junior Web Developer',
+          cvSummaryHeading: 'Ringkasan',
+          cvSummaryText: 'Pelajar jurusan Rekayasa Perangkat Lunak (RPL) yang berfokus pada pengembangan website modern, penyusunan struktur halaman semantik, serta antarmuka responsif menggunakan HTML, CSS, dan JavaScript.',
+          cvEduHeading: 'Pendidikan',
+          cvEduMajor: 'Rekayasa Perangkat Lunak (RPL)',
+          cvEduBadge: 'Kejuruan',
+          cvEduDesc: 'Fokus pembelajaran: Pemrograman Web, Pengembangan Antarmuka, dan Dasar Rekayasa Perangkat Lunak.',
+          cvCertHeading: 'Sertifikasi',
+          cvIssuedBy: 'Atas nama',
+          cvProjHeading: 'Proyek',
+          cvProj1Title: 'Projek Mini Kasir',
+          cvProj1Desc: 'Aplikasi mini kasir dengan fitur keranjang belanja, hitung total transaksi, kelola stok produk, dan laporan penjualan.',
+          cvProj2Title: 'Projek Ketahanan Pangan',
+          cvProj2Desc: 'Budidaya tanaman sayuran (kangkung) menggunakan media pot untuk mendukung kemandirian pangan lingkungan.'
         },
         en: {
-          langTop: '🌐 ID',
-          langMob: '🌐 Switch to Indonesian (ID)',
+          top: '🌐 ID',
+          mob: '🌐 Switch to Indonesian (ID)',
           navHome: 'Home',
           navAbout: 'About',
           navSkills: 'Skills',
@@ -560,193 +678,92 @@
           navContact: 'Contact',
           btnCvTop: 'Download CV',
           btnCvFull: 'Download Full CV',
+          heroBadge: 'Software Engineering (RPL) • Web Developer',
+          heroGreeting: "Hi, I'm",
+          heroDesc: '<strong>Software Engineering (khususrpl)</strong> student focused on building modern websites, responsive layouts, and clean structured code using HTML, CSS, and JavaScript.',
           btnCvPdf: '⬇ Download CV (PDF)',
           btnSeeProjects: 'View Projects',
           btnSeeCerts: 'View Certificates',
+          statCerts: 'Official Certificates',
+          statMajor: 'Major Field',
+          statSpirit: 'Learning Spirit',
+          photoRole: 'PORTFOLIO OWNER',
+          btnLoadPhoto: '📂 Load Profile Photo (322850.jpg)',
+          aboutEyebrow: '// About Me',
+          aboutTitle: 'Get to Know <span class="text-gradient">Ahmad Wildana F.Y.</span>',
+          aboutDesc: 'I am a Software Engineering (RPL) student passionate about web development and programming logic. I build practical applications and responsive web pages while growing through hands-on projects and certifications.',
+          skillsTitle: 'Skills & Technologies',
+          skillHtmlDesc: 'Semantic Web Structure',
+          skillCssDesc: 'Styling & Responsive Layout',
+          skillJsDesc: 'Logic & App Interactivity',
+          skillGitDesc: 'Code Management & Hosting',
+          certsEyebrow: '// Achievements & Credentials',
+          certsTitle: 'Certificates',
+          certsSub: 'Click any certificate card to view it in full size.',
+          zoomCert: 'Zoom Certificate',
+          zoomImage: 'Zoom Image',
+          issuedTo: 'Issued to',
+          projectsEyebrow: '// Featured Work',
+          projectsTitle: 'Projects',
+          projectsSub: 'Documentation of practice work and applications built.',
+          projKasirTag: 'Mini Cashier Project',
+          projKasirTitle: 'Mini Cashier Project',
+          projKasirDesc: 'Mini cashier application featuring a shopping cart, subtotal and total calculation (such as Beras 5 kg and Mi instan), product and stock management, plus sales and low-stock reports.',
+          projPanganTag: 'Food Security Project',
+          projPanganTitle: 'Food Security Project',
+          projPanganDesc: 'Growing water spinach (kangkung) in pots as a practical step toward food self-reliance at home and school.',
+          projWebTitle: 'Personal Portfolio Website',
+          projWebDesc: 'Responsive portfolio website showcasing profile, RPL skills, certificate gallery, project highlights, and a printable one-page CV.',
+          contactEyebrow: '// Contact & Social Media',
+          contactTitle: 'Contact Ahmad Wildana F.Y.',
+          emailLabel: 'Email',
+          emailBtn: 'Email',
           copyEmail: 'Copy Email',
-          copiedEmail: '✓ Copied',
-          closeBtn: 'Close ✕'
+          copyright: '© 2026 Ahmad Wildana F.Y. • khususrpl68@gmail.com',
+          closeBtn: 'Close ✕',
+          cvPreviewTitle: 'CV Preview (1 Page)',
+          cvSavePdf: '⬇ Save / Print PDF',
+          cvDownloadHtml: '💾 Download (.html)',
+          cvContactTitle: 'Contact & Profile',
+          cvNameLabel: 'Name:',
+          cvMajorLabel: 'Major:',
+          cvSkillsTitle: 'Skills',
+          cvChipResponsive: 'Responsive Web',
+          cvRole: 'Software Engineering (RPL) • Junior Web Developer',
+          cvSummaryHeading: 'Summary',
+          cvSummaryText: 'Software Engineering (RPL) student focused on modern web development, semantic page structure, and responsive user interfaces using HTML, CSS, and JavaScript.',
+          cvEduHeading: 'Education',
+          cvEduMajor: 'Software Engineering (RPL)',
+          cvEduBadge: 'Vocational',
+          cvEduDesc: 'Focus areas: Web Programming, Interface Development, and Software Engineering Fundamentals.',
+          cvCertHeading: 'Certifications',
+          cvIssuedBy: 'Issued to',
+          cvProjHeading: 'Projects',
+          cvProj1Title: 'Mini Cashier Project',
+          cvProj1Desc: 'Mini cashier application with shopping cart, total calculation, product stock management, and sales reports.',
+          cvProj2Title: 'Food Security Project',
+          cvProj2Desc: 'Cultivating vegetables (kangkung) in pots to support local food sustainability.'
         }
       };
 
-      function applyFallbackLang(targetLang) {
-        fallbackLang = targetLang === 'en' ? 'en' : 'id';
-        var d = fallbackDict[fallbackLang];
-        document.documentElement.lang = fallbackLang;
-        document.querySelectorAll('[data-i18n]').forEach(function (el) {
-          var key = el.getAttribute('data-i18n');
-          if (d[key]) el.textContent = d[key];
-        });
-        var tTop = document.getElementById('btnToggleLangTop');
-        var tMob = document.getElementById('btnToggleLangMobile');
-        if (tTop) tTop.textContent = d.langTop;
-        if (tMob) tMob.textContent = d.langMob;
-      }
-
-      function showModal(id) {
-        var m = document.getElementById(id);
-        if (m) {
-          m.classList.remove('hidden');
-          m.style.display = 'flex';
-        }
-      }
-
-      function hideModal(id) {
-        var m = document.getElementById(id);
-        if (m) {
-          m.classList.add('hidden');
-          m.style.display = 'none';
-        }
-      }
-
-      function initSafeControls() {
-        var menuBtn = document.getElementById('mobileMenuBtn');
-        var menuBox = document.getElementById('mobileMenu');
-        if (menuBtn && menuBox && !menuBtn.dataset.safeBound) {
-          menuBtn.dataset.safeBound = '1';
-          menuBtn.addEventListener('click', function (e) {
-            e.preventDefault();
-            menuBox.classList.toggle('hidden');
-          });
-          menuBox.querySelectorAll('a').forEach(function (a) {
-            a.addEventListener('click', function () {
-              menuBox.classList.add('hidden');
-            });
-          });
-        }
-
-        ['btnToggleLangTop', 'btnToggleLangMobile'].forEach(function (id) {
-          var btn = document.getElementById(id);
-          if (btn && !btn.dataset.safeBound) {
-            btn.dataset.safeBound = '1';
-            btn.addEventListener('click', function (e) {
-              e.preventDefault();
-              if (typeof window.toggleLanguage === 'function') {
-                window.toggleLanguage();
-              } else {
-                applyFallbackLang(fallbackLang === 'id' ? 'en' : 'id');
-              }
-            });
+      window.__quickToggleLang = function () {
+        langState = langState === 'id' ? 'en' : 'id';
+        var d = map[langState];
+        document.documentElement.lang = langState;
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < nodes.length; i++) {
+          var k = nodes[i].getAttribute('data-i18n');
+          if (k && d[k] !== undefined) {
+            nodes[i].innerHTML = d[k];
           }
-        });
-
-        ['btnOpenCvTop', 'btnOpenCvMobile', 'btnOpenCvHero'].forEach(function (id) {
-          var btn = document.getElementById(id);
-          if (btn && !btn.dataset.safeBound) {
-            btn.dataset.safeBound = '1';
-            btn.addEventListener('click', function (e) {
-              e.preventDefault();
-              if (typeof window.openCvModal === 'function') {
-                window.openCvModal();
-              } else {
-                showModal('cvModal');
-              }
-            });
-          }
-        });
-
-        var closeCv = document.getElementById('btnCloseCvModal');
-        if (closeCv && !closeCv.dataset.safeBound) {
-          closeCv.dataset.safeBound = '1';
-          closeCv.addEventListener('click', function (e) {
-            e.preventDefault();
-            if (typeof window.closeCvModal === 'function') {
-              window.closeCvModal();
-            } else {
-              hideModal('cvModal');
-            }
-          });
         }
-
-        var printCv = document.getElementById('btnPrintCvPdf');
-        if (printCv && !printCv.dataset.safeBound) {
-          printCv.dataset.safeBound = '1';
-          printCv.addEventListener('click', function (e) {
-            e.preventDefault();
-            if (typeof window.printCvToPdf === 'function') {
-              window.printCvToPdf();
-            } else {
-              window.print();
-            }
-          });
-        }
-
-        var dlCv = document.getElementById('btnDownloadCvHtml');
-        if (dlCv && !dlCv.dataset.safeBound) {
-          dlCv.dataset.safeBound = '1';
-          dlCv.addEventListener('click', function (e) {
-            e.preventDefault();
-            if (typeof window.downloadCvFile === 'function') {
-              window.downloadCvFile();
-            }
-          });
-        }
-
-        var closeLb = document.getElementById('btnCloseLightbox');
-        if (closeLb && !closeLb.dataset.safeBound) {
-          closeLb.dataset.safeBound = '1';
-          closeLb.addEventListener('click', function (e) {
-            e.preventDefault();
-            if (typeof window.closeLightbox === 'function') {
-              window.closeLightbox();
-            } else {
-              hideModal('lightboxModal');
-            }
-          });
-        }
-
-        var cards = [
-          { card: 'certCssCard', img: 'certCssImg', title: 'Introduction to CSS (CC-RY2CJ6LI)' },
-          { card: 'certHtmlCard', img: 'certHtmlImg', title: 'Introduction to HTML (CC-UNTX2LEZ)' },
-          { card: 'certJsCard', img: 'certJsImg', title: 'Introduction to JavaScript (CC-TEMY2D8N)' },
-          { card: 'projKasirCard', img: 'projKasirImg', title: 'Projek Mini Kasir' },
-          { card: 'projPanganCard', img: 'projPanganImg', title: 'Projek Ketahanan Pangan' }
-        ];
-
-        cards.forEach(function (item) {
-          var cardEl = document.getElementById(item.card);
-          if (cardEl && !cardEl.dataset.safeBound) {
-            cardEl.dataset.safeBound = '1';
-            cardEl.addEventListener('click', function () {
-              if (typeof window.openLightbox === 'function') {
-                window.openLightbox(item.img, item.title);
-              } else {
-                var srcImg = document.getElementById(item.img);
-                var lbImg = document.getElementById('lightboxImage');
-                var lbTitle = document.getElementById('lightboxTitle');
-                if (lbImg && srcImg) lbImg.src = srcImg.currentSrc || srcImg.src;
-                if (lbTitle) lbTitle.textContent = item.title;
-                showModal('lightboxModal');
-              }
-            });
-          }
-        });
-
-        var copyBtn = document.getElementById('btnCopyEmail');
-        if (copyBtn && !copyBtn.dataset.safeBound) {
-          copyBtn.dataset.safeBound = '1';
-          copyBtn.addEventListener('click', function () {
-            var email = 'khususrpl68@gmail.com';
-            var d = fallbackDict[fallbackLang];
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(email).then(function () {
-                copyBtn.textContent = d.copiedEmail;
-                setTimeout(function () {
-                  copyBtn.textContent = fallbackDict[fallbackLang].copyEmail;
-                }, 2000);
-              });
-            }
-          });
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initSafeControls);
-      } else {
-        initSafeControls();
-      }
-      window.addEventListener('load', initSafeControls);
+        var bTop = document.getElementById('btnToggleLangTop');
+        var bMob = document.getElementById('btnToggleLangMobile');
+        if (bTop) bTop.textContent = d.top;
+        if (bMob) bMob.textContent = d.mob;
+      };
     })();
   </script>
+  <script src="script.js"></script>
 </body>
 </html>
