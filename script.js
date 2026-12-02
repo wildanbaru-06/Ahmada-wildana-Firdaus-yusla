@@ -669,3 +669,4 @@ function downloadCvFile() {
     openCvInNewView(false);
   }
 }
+.
