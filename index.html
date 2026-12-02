@@ -8,6 +8,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Pengaman agar elemen interaktif di navbar dan modal tidak tertutupi */
+    .navbar, .nav-inner, .nav-actions, .mobile-menu {
+      pointer-events: auto !important;
+    }
+    .lang-toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 1200;
+      background: rgba(15, 23, 42, 0.95);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .lang-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
 <body>
 
@@ -34,7 +62,7 @@
           id="btnToggleLangTop"
           class="lang-btn"
           aria-label="Switch Language"
-          onclick="if (typeof window.toggleLanguage === 'function') { window.toggleLanguage(); } else if (typeof window.__quickToggleLang === 'function') { window.__quickToggleLang(); }"
+          onclick="window.wildanaToggleLang()"
         >
           🌐 EN
         </button>
@@ -43,7 +71,7 @@
           id="btnOpenCvTop"
           class="btn-gradient btn-sm"
           data-i18n="btnCvTop"
-          onclick="if (typeof window.openCvModal === 'function') { window.openCvModal(); } else { var m = document.getElementById('cvModal'); if (m) { m.classList.remove('hidden'); m.style.display = 'flex'; } }"
+          onclick="window.wildanaOpenCv()"
         >
           Unduh CV
         </button>
@@ -52,7 +80,7 @@
           id="mobileMenuBtn"
           class="mobile-menu-btn"
           aria-label="Toggle Menu"
-          onclick="var mm = document.getElementById('mobileMenu'); if (mm) { if (mm.classList.contains('hidden')) { mm.classList.remove('hidden'); mm.style.display = 'flex'; } else { mm.classList.add('hidden'); mm.style.display = 'none'; } }"
+          onclick="window.wildanaToggleMenu()"
         >
           ☰
         </button>
@@ -60,18 +88,18 @@
     </div>
 
     <div id="mobileMenu" class="mobile-menu hidden" style="display: none;">
-      <a href="#home" data-i18n="navHome" onclick="var mm = document.getElementById('mobileMenu'); if (mm) { mm.classList.add('hidden'); mm.style.display = 'none'; }">Home</a>
-      <a href="#tentang" data-i18n="navAbout" onclick="var mm = document.getElementById('mobileMenu'); if (mm) { mm.classList.add('hidden'); mm.style.display = 'none'; }">Tentang</a>
-      <a href="#keahlian" data-i18n="navSkills" onclick="var mm = document.getElementById('mobileMenu'); if (mm) { mm.classList.add('hidden'); mm.style.display = 'none'; }">Keahlian</a>
-      <a href="#sertifikat" data-i18n="navCerts" onclick="var mm = document.getElementById('mobileMenu'); if (mm) { mm.classList.add('hidden'); mm.style.display = 'none'; }">Sertifikat</a>
-      <a href="#proyek" data-i18n="navProjects" onclick="var mm = document.getElementById('mobileMenu'); if (mm) { mm.classList.add('hidden'); mm.style.display = 'none'; }">Proyek</a>
-      <a href="#kontak" data-i18n="navContact" onclick="var mm = document.getElementById('mobileMenu'); if (mm) { mm.classList.add('hidden'); mm.style.display = 'none'; }">Kontak</a>
+      <a href="#home" data-i18n="navHome" onclick="window.wildanaCloseMenu()">Home</a>
+      <a href="#tentang" data-i18n="navAbout" onclick="window.wildanaCloseMenu()">Tentang</a>
+      <a href="#keahlian" data-i18n="navSkills" onclick="window.wildanaCloseMenu()">Keahlian</a>
+      <a href="#sertifikat" data-i18n="navCerts" onclick="window.wildanaCloseMenu()">Sertifikat</a>
+      <a href="#proyek" data-i18n="navProjects" onclick="window.wildanaCloseMenu()">Proyek</a>
+      <a href="#kontak" data-i18n="navContact" onclick="window.wildanaCloseMenu()">Kontak</a>
       <div class="mobile-menu-row">
         <button
           type="button"
           id="btnToggleLangMobile"
           class="lang-btn btn-full"
-          onclick="if (typeof window.toggleLanguage === 'function') { window.toggleLanguage(); } else if (typeof window.__quickToggleLang === 'function') { window.__quickToggleLang(); }"
+          onclick="window.wildanaToggleLang()"
         >
           🌐 Ganti ke English (EN)
         </button>
@@ -80,7 +108,7 @@
           id="btnOpenCvMobile"
           class="btn-gradient btn-full"
           data-i18n="btnCvFull"
-          onclick="if (typeof window.openCvModal === 'function') { window.openCvModal(); } else { var m = document.getElementById('cvModal'); if (m) { m.classList.remove('hidden'); m.style.display = 'flex'; } }"
+          onclick="window.wildanaOpenCv()"
         >
           Unduh CV Lengkap
         </button>
@@ -112,7 +140,7 @@
             id="btnOpenCvHero"
             class="btn-gradient btn-lg"
             data-i18n="btnCvPdf"
-            onclick="if (typeof window.openCvModal === 'function') { window.openCvModal(); } else { var m = document.getElementById('cvModal'); if (m) { m.classList.remove('hidden'); m.style.display = 'flex'; } }"
+            onclick="window.wildanaOpenCv()"
           >
             ⬇ Unduh CV (PDF)
           </button>
@@ -153,7 +181,7 @@
               <div class="nametag-overlay">
                 <div>
                   <p class="nametag-role" data-i18n="photoRole">PEMILIK PORTOFOLIO</p>
-                  <p class="nametag-name">AHM. WILDANA F.Y.</p>
+                  <p class="nametag-name"></p>
                 </div>
                 <span class="online-dot"></span>
               </div>
@@ -167,7 +195,7 @@
               id="uploadOwnerPhoto"
               accept="image/*"
               class="hidden"
-              onchange="handlePhotoUpload(event)"
+              onchange="window.wildanaUploadPhoto(event)"
             />
           </div>
         </div>
@@ -231,7 +259,7 @@
       </div>
 
       <div class="certs-grid">
-        <article id="certCssCard" class="glass-card cert-card">
+        <article id="certCssCard" class="glass-card cert-card" onclick="window.wildanaOpenLightbox('certCssImg', 'Introduction to CSS — AHMAD WILDANA F.Y. (CC-RY2CJ6LI)')">
           <div class="cert-img-wrap">
             <img id="certCssImg" src="322740.jpg" alt="Course Certificate Introduction to CSS - Ahmad Wildana F.Y." />
             <span class="cert-zoom-badge" data-i18n="zoomCert">Perbesar Sertifikat</span>
@@ -246,7 +274,7 @@
           </div>
         </article>
 
-        <article id="certHtmlCard" class="glass-card cert-card">
+        <article id="certHtmlCard" class="glass-card cert-card" onclick="window.wildanaOpenLightbox('certHtmlImg', 'Introduction to HTML — khususrpl (CC-UNTX2LEZ)')">
           <div class="cert-img-wrap">
             <img id="certHtmlImg" src="322723.jpg" alt="Course Certificate Introduction to HTML - khususrpl" />
             <span class="cert-zoom-badge" data-i18n="zoomCert">Perbesar Sertifikat</span>
@@ -261,7 +289,7 @@
           </div>
         </article>
 
-        <article id="certJsCard" class="glass-card cert-card">
+        <article id="certJsCard" class="glass-card cert-card" onclick="window.wildanaOpenLightbox('certJsImg', 'Introduction to JavaScript — AHMAD WILDANA F.Y. (CC-TEMY2D8N)')">
           <div class="cert-img-wrap">
             <img id="certJsImg" src="323163.jpg" alt="Course Certificate Introduction to JavaScript - Ahmad Wildana F.Y." />
             <span class="cert-zoom-badge" data-i18n="zoomCert">Perbesar Sertifikat</span>
@@ -289,7 +317,7 @@
       </div>
 
       <div class="projects-grid">
-        <article id="projKasirCard" class="glass-card project-card featured-project">
+        <article id="projKasirCard" class="glass-card project-card featured-project" onclick="window.wildanaOpenLightbox('projKasirImg', 'Projek Mini Kasir')">
           <div class="project-img-wrap">
             <img
               id="projKasirImg"
@@ -310,7 +338,7 @@
           </div>
         </article>
 
-        <article id="projPanganCard" class="glass-card project-card featured-project">
+        <article id="projPanganCard" class="glass-card project-card featured-project" onclick="window.wildanaOpenLightbox('projPanganImg', 'Projek Ketahanan Pangan')">
           <div class="project-img-wrap">
             <img
               id="projPanganImg"
@@ -423,7 +451,13 @@
             <span data-i18n="emailBtn">Email</span>
           </a>
 
-          <button type="button" id="btnCopyEmail" class="btn-outline btn-sm" data-i18n="copyEmail">
+          <button
+            type="button"
+            id="btnCopyEmail"
+            class="btn-outline btn-sm"
+            data-i18n="copyEmail"
+            onclick="window.wildanaCopyEmail(this)"
+          >
             Salin Email
           </button>
         </div>
@@ -434,7 +468,7 @@
   </footer>
 
   <!-- MODAL LIGHTBOX -->
-  <div id="lightboxModal" class="modal-backdrop hidden" style="display: none;">
+  <div id="lightboxModal" class="modal-backdrop hidden" style="display: none;" onclick="if (event.target === this) window.wildanaCloseLightbox()">
     <div id="lightboxBox" class="lightbox-box">
       <div class="lightbox-header">
         <p id="lightboxTitle" class="mono emerald"></p>
@@ -443,7 +477,7 @@
           id="btnCloseLightbox"
           class="modal-close-btn"
           data-i18n="closeBtn"
-          onclick="if (typeof window.closeLightbox === 'function') { window.closeLightbox(); } else { var lb = document.getElementById('lightboxModal'); if (lb) { lb.classList.add('hidden'); lb.style.display = 'none'; } }"
+          onclick="window.wildanaCloseLightbox()"
         >
           Tutup ✕
         </button>
@@ -453,7 +487,7 @@
   </div>
 
   <!-- MODAL CV (1 LEMBAR: FOTO KIRI, TEKS KANAN) -->
-  <div id="cvModal" class="modal-backdrop hidden" style="display: none;">
+  <div id="cvModal" class="modal-backdrop hidden" style="display: none;" onclick="if (event.target === this) window.wildanaCloseCv()">
     <div id="cvSheet" class="cv-sheet cv-one-sheet">
       <div class="modal-toolbar">
         <span class="mono emerald" data-i18n="cvPreviewTitle">Pratinjau CV (1 Lembar)</span>
@@ -463,7 +497,7 @@
             id="btnPrintCvPdf"
             class="btn-gradient btn-sm"
             data-i18n="cvSavePdf"
-            onclick="if (typeof window.printCvToPdf === 'function') { window.printCvToPdf(); } else { window.print(); }"
+            onclick="window.wildanaPrintCv()"
           >
             ⬇ Simpan / Cetak PDF
           </button>
@@ -472,7 +506,7 @@
             id="btnDownloadCvHtml"
             class="btn-toolbar-secondary"
             data-i18n="cvDownloadHtml"
-            onclick="if (typeof window.downloadCvFile === 'function') { window.downloadCvFile(); }"
+            onclick="window.wildanaDownloadCv()"
           >
             💾 Unduh (.html)
           </button>
@@ -480,7 +514,7 @@
             type="button"
             id="btnCloseCvModal"
             class="btn-toolbar-close"
-            onclick="if (typeof window.closeCvModal === 'function') { window.closeCvModal(); } else { var m = document.getElementById('cvModal'); if (m) { m.classList.add('hidden'); m.style.display = 'none'; } }"
+            onclick="window.wildanaCloseCv()"
           >
             ✕
           </button>
@@ -586,13 +620,20 @@
     </div>
   </div>
 
+  <div id="langToast" class="lang-toast" aria-live="polite"></div>
+
   <script>
     (function () {
-      var langState = 'id';
-      var map = {
+      var lang = 'id';
+      var photoSrc = '322850.jpg';
+      var toastTimer = null;
+
+      var dict = {
         id: {
-          top: '🌐 EN',
-          mob: '🌐 Ganti ke English (EN)',
+          pageTitle: 'Ahmad Wildana F.Y. | Portofolio Web Developer',
+          toast: 'Bahasa: Indonesia (ID)',
+          topBtn: '🌐 EN',
+          mobBtn: '🌐 Ganti ke English (EN)',
           navHome: 'Home',
           navAbout: 'Tentang',
           navSkills: 'Keahlian',
@@ -642,6 +683,7 @@
           emailLabel: 'Email',
           emailBtn: 'Email',
           copyEmail: 'Salin Email',
+          copiedEmail: '✓ Tersalin',
           copyright: '© 2026 Ahmad Wildana F.Y. • khususrpl68@gmail.com',
           closeBtn: 'Tutup ✕',
           cvPreviewTitle: 'Pratinjau CV (1 Lembar)',
@@ -665,11 +707,15 @@
           cvProj1Title: 'Projek Mini Kasir',
           cvProj1Desc: 'Aplikasi mini kasir dengan fitur keranjang belanja, hitung total transaksi, kelola stok produk, dan laporan penjualan.',
           cvProj2Title: 'Projek Ketahanan Pangan',
-          cvProj2Desc: 'Budidaya tanaman sayuran (kangkung) menggunakan media pot untuk mendukung kemandirian pangan lingkungan.'
+          cvProj2Desc: 'Budidaya tanaman sayuran (kangkung) menggunakan media pot untuk mendukung kemandirian pangan lingkungan.',
+          cvDocRole: 'Rekayasa Perangkat Lunak (RPL) • Junior Web Developer',
+          cvSaveButtonDoc: 'Simpan / Cetak PDF (1 Lembar)'
         },
         en: {
-          top: '🌐 ID',
-          mob: '🌐 Switch to Indonesian (ID)',
+          pageTitle: 'Ahmad Wildana F.Y. | Web Developer Portfolio',
+          toast: 'Language: English (EN)',
+          topBtn: '🌐 ID',
+          mobBtn: '🌐 Switch to Indonesian (ID)',
           navHome: 'Home',
           navAbout: 'About',
           navSkills: 'Skills',
@@ -719,6 +765,7 @@
           emailLabel: 'Email',
           emailBtn: 'Email',
           copyEmail: 'Copy Email',
+          copiedEmail: '✓ Copied',
           copyright: '© 2026 Ahmad Wildana F.Y. • khususrpl68@gmail.com',
           closeBtn: 'Close ✕',
           cvPreviewTitle: 'CV Preview (1 Page)',
@@ -742,28 +789,190 @@
           cvProj1Title: 'Mini Cashier Project',
           cvProj1Desc: 'Mini cashier application with shopping cart, total calculation, product stock management, and sales reports.',
           cvProj2Title: 'Food Security Project',
-          cvProj2Desc: 'Cultivating vegetables (kangkung) in pots to support local food sustainability.'
+          cvProj2Desc: 'Cultivating vegetables (kangkung) in pots to support local food sustainability.',
+          cvDocRole: 'Software Engineering (RPL) • Junior Web Developer',
+          cvSaveButtonDoc: 'Save / Print PDF (1 Page)'
         }
       };
 
-      window.__quickToggleLang = function () {
-        langState = langState === 'id' ? 'en' : 'id';
-        var d = map[langState];
-        document.documentElement.lang = langState;
-        var nodes = document.querySelectorAll('[data-i18n]');
-        for (var i = 0; i < nodes.length; i++) {
-          var k = nodes[i].getAttribute('data-i18n');
-          if (k && d[k] !== undefined) {
-            nodes[i].innerHTML = d[k];
+      function showToast(msg) {
+        var t = document.getElementById('langToast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          t.classList.remove('show');
+        }, 1600);
+      }
+
+      function applyLang(target) {
+        lang = target === 'en' ? 'en' : 'id';
+        var d = dict[lang];
+        document.documentElement.lang = lang;
+        document.title = d.pageTitle;
+
+        var items = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < items.length; i++) {
+          var key = items[i].getAttribute('data-i18n');
+          if (key && d[key] !== undefined) {
+            items[i].innerHTML = d[key];
           }
         }
-        var bTop = document.getElementById('btnToggleLangTop');
-        var bMob = document.getElementById('btnToggleLangMobile');
-        if (bTop) bTop.textContent = d.top;
-        if (bMob) bMob.textContent = d.mob;
+
+        var topBtn = document.getElementById('btnToggleLangTop');
+        var mobBtn = document.getElementById('btnToggleLangMobile');
+        if (topBtn) topBtn.textContent = d.topBtn;
+        if (mobBtn) mobBtn.textContent = d.mobBtn;
+      }
+
+      window.wildanaToggleLang = function () {
+        applyLang(lang === 'id' ? 'en' : 'id');
+        showToast(dict[lang].toast);
       };
+
+      window.wildanaToggleMenu = function () {
+        var mm = document.getElementById('mobileMenu');
+        if (!mm) return;
+        if (mm.classList.contains('hidden') || mm.style.display === 'none') {
+          mm.classList.remove('hidden');
+          mm.style.display = 'flex';
+        } else {
+          mm.classList.add('hidden');
+          mm.style.display = 'none';
+        }
+      };
+
+      window.wildanaCloseMenu = function () {
+        var mm = document.getElementById('mobileMenu');
+        if (mm) {
+          mm.classList.add('hidden');
+          mm.style.display = 'none';
+        }
+      };
+
+      window.wildanaOpenCv = function () {
+        window.wildanaCloseMenu();
+        var cvPhoto = document.getElementById('cvOwnerPhoto');
+        var mainPhoto = document.getElementById('ownerPhotoMain');
+        if (cvPhoto) {
+          cvPhoto.src = photoSrc || (mainPhoto ? mainPhoto.src : '322850.jpg');
+        }
+        var m = document.getElementById('cvModal');
+        if (m) {
+          m.classList.remove('hidden');
+          m.style.display = 'flex';
+        }
+      };
+
+      window.wildanaCloseCv = function () {
+        var m = document.getElementById('cvModal');
+        if (m) {
+          m.classList.add('hidden');
+          m.style.display = 'none';
+        }
+      };
+
+      window.wildanaOpenLightbox = function (imgId, title) {
+        var src = document.getElementById(imgId);
+        var lbImg = document.getElementById('lightboxImage');
+        var lbTitle = document.getElementById('lightboxTitle');
+        var lbModal = document.getElementById('lightboxModal');
+        if (!lbImg || !lbModal) return;
+        lbImg.src = src ? (src.currentSrc || src.src || src.getAttribute('src')) : '';
+        if (lbTitle) lbTitle.textContent = title || 'Preview';
+        lbModal.classList.remove('hidden');
+        lbModal.style.display = 'flex';
+      };
+
+      window.wildanaCloseLightbox = function () {
+        var lbModal = document.getElementById('lightboxModal');
+        if (lbModal) {
+          lbModal.classList.add('hidden');
+          lbModal.style.display = 'none';
+        }
+      };
+
+      window.wildanaUploadPhoto = function (ev) {
+        var file = ev.target && ev.target.files && ev.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          photoSrc = e.target.result;
+          var mainImg = document.getElementById('ownerPhotoMain');
+          var cvImg = document.getElementById('cvOwnerPhoto');
+          if (mainImg) mainImg.src = photoSrc;
+          if (cvImg) cvImg.src = photoSrc;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      window.wildanaCopyEmail = function (btn) {
+        var email = 'khususrpl68@gmail.com';
+        var d = dict[lang];
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            if (btn) {
+              btn.textContent = d.copiedEmail;
+              setTimeout(function () { btn.textContent = dict[lang].copyEmail; }, 2000);
+            }
+          }).catch(function () {
+            if (btn) btn.textContent = email;
+          });
+        }
+      };
+
+      function buildCvHtml(autoPrint) {
+        var d = dict[lang];
+        var mainImg = document.getElementById('ownerPhotoMain');
+        var imgUrl = (photoSrc && photoSrc.indexOf('data:') === 0) ? photoSrc : (mainImg ? mainImg.src : '322850.jpg');
+        var scriptTag = autoPrint
+          ? '<script>window.addEventListener("load",function(){setTimeout(function(){window.print();},350);});<\/script>'
+          : '';
+
+        return '<!DOCTYPE html><html lang="' + lang + '"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>CV - Ahmad Wildana F.Y.</title>' +
+          '<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;color:#0f172a;background:#f1f5f9;padding:14px;line-height:1.45}.page{max-width:860px;margin:0 auto;background:#fff;display:flex;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,.1)}.left{width:34%;background:#0f172a;color:#f8fafc;padding:18px 14px}.photo{width:100%;max-width:145px;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:10px;border:2px solid #10b981;display:block;margin:0 auto 14px}.left h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#34d399;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:4px;margin:12px 0 6px}.left p{font-size:11px;color:#e2e8f0;margin-bottom:4px;word-break:break-word}.right{width:66%;padding:18px 22px;background:#fff}h1{font-size:20px;color:#0f172a}.role{color:#059669;font-weight:700;font-size:11.5px;margin:2px 0 10px;padding-bottom:8px;border-bottom:2px solid #e2e8f0}h2{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#059669;margin:10px 0 4px}.summary{font-size:11.5px;color:#334155}.box{background:#f8fafc;border-left:3px solid #10b981;padding:6px 10px;border-radius:0 7px 7px 0;margin-bottom:5px;font-size:11.5px}.meta{font-size:10.5px;color:#475569;margin-top:2px}.actions-bar{max-width:860px;margin:12px auto 0}.btn-save{background:#059669;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:12.5px;font-weight:700;cursor:pointer}@page{size:A4 portrait;margin:8mm}@media print{body{background:#fff;padding:0}.page{box-shadow:none;border-radius:0;max-width:100%}.actions-bar{display:none}}</style></head><body>' +
+          '<div class="page"><aside class="left"><img class="photo" src="' + imgUrl + '" alt="Ahmad Wildana F.Y."/>' +
+          '<h3>' + d.cvContactTitle + '</h3><p><strong>' + d.cvNameLabel + '</strong> AHMAD WILDANA F.Y.</p><p><strong>' + d.cvMajorLabel + '</strong> RPL</p><p><strong>Email:</strong> khususrpl68@gmail.com</p><p><strong>TikTok:</strong> @energen.coklat1</p><p><strong>IG:</strong> @susu.coklatt19_</p>' +
+          '<h3>' + d.cvSkillsTitle + '</h3><p>HTML5 • CSS3 • JavaScript • Git • ' + d.cvChipResponsive + '</p></aside>' +
+          '<main class="right"><h1>AHMAD WILDANA F.Y.</h1><div class="role">' + d.cvDocRole + '</div>' +
+          '<h2>' + d.cvSummaryHeading + '</h2><p class="summary">' + d.cvSummaryText + '</p>' +
+          '<h2>' + d.cvEduHeading + '</h2><div class="box"><strong>' + d.cvEduMajor + '</strong><div class="meta">' + d.cvEduDesc + '</div></div>' +
+          '<h2>' + d.cvCertHeading + '</h2>' +
+          '<div class="box"><strong>Introduction to CSS — Sololearn</strong><div class="meta">' + d.cvIssuedBy + ': AHMAD WILDANA F.Y. • ID: CC-RY2CJ6LI • 01 Dec 2026</div></div>' +
+          '<div class="box"><strong>Introduction to HTML — Sololearn</strong><div class="meta">' + d.cvIssuedBy + ': khususrpl • ID: CC-UNTX2LEZ • 01 Dec 2026</div></div>' +
+          '<div class="box"><strong>Introduction to JavaScript — Sololearn</strong><div class="meta">' + d.cvIssuedBy + ': AHMAD WILDANA F.Y. • ID: CC-TEMY2D8N • 01 Dec 2026</div></div>' +
+          '<h2>' + d.cvProjHeading + '</h2>' +
+          '<div class="box"><strong>' + d.cvProj1Title + '</strong><div class="meta">' + d.cvProj1Desc + '</div></div>' +
+          '<div class="box"><strong>' + d.cvProj2Title + '</strong><div class="meta">' + d.cvProj2Desc + '</div></div>' +
+          '</main></div><div class="actions-bar"><button type="button" class="btn-save" onclick="window.print()">' + d.cvSaveButtonDoc + '</button></div>' +
+          scriptTag + '</body></html>';
+      }
+
+      window.wildanaPrintCv = function () {
+        var html = buildCvHtml(true);
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var win = window.open(url, '_blank');
+        if (!win) window.location.href = url;
+        setTimeout(function () { URL.revokeObjectURL(url); }, 15000);
+      };
+
+      window.wildanaDownloadCv = function () {
+        var html = buildCvHtml(false);
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'CV_Ahmad_Wildana_FY_' + lang.toUpperCase() + '.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      };
+
+      applyLang('id');
     })();
   </script>
-  <script src="script.js"></script>
 </body>
 </html>
